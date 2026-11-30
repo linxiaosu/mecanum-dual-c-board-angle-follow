@@ -1,4 +1,4 @@
-# 麦克纳姆轮双C板角度跟随
+# ROBOMASTER:麦克纳姆轮双C板角度跟随
 
 ![动漫风麦克纳姆轮底盘。车板用胶带贴在黑色底盘平面上，与电池分开。手板放在地面。](assets/mecanum-anime-cover-tape-mount.png)
 
@@ -54,12 +54,18 @@
 
 ### 1. 烧录两块 C 板
 
-用 ST-LINK 通过 SWD 连接待烧录的板卡，在 STM32CubeProgrammer 中选择 **ST-LINK**，下载并校验对应的 HEX。换另一块板，烧入另一份固件。固件版本为 **1048**，能力号 **104801**，普通加速度确认窗口为 **20 ms**。
+固件版本为 **1048**，能力号 **104801**，普通加速度确认窗口为 **20 ms**。两块板各自烧录对应的固件。
 
 | 板卡 | 功能 | 可直接烧录的固件 | Keil 目标 |
 | --- | --- | --- | --- |
 | 手板 | 提供目标航向 | [Follow_Handheld.hex](firmware/Follow_Handheld.hex) | `Follow_Handheld` |
 | 车板 | 控制底盘跟随及回传状态 | [Follow_Chassis.hex](firmware/Follow_Chassis.hex) | `Follow_Chassis` |
+
+**用 STM32CubeProgrammer 烧录**：用 ST-LINK 通过 SWD 连接待烧录的板卡，打开表中对应的 HEX，下载并校验。
+
+**用 Keil µVision 烧录**：打开 [MDK-ARM/DBUS.uvprojx](MDK-ARM/DBUS.uvprojx)，从工具栏下拉框选择车板 `Follow_Chassis` 或手板 `Follow_Handheld`，编译所选目标。用 ST-LINK 通过 SWD 连接对应板卡，在 **Options for Target → Debug** 选择 **ST-Link Debugger**，并在 **Flash Download** 设置中选择 STM32F4 的 1 MB Flash 算法。点击工具栏的 **LOAD**（或 **Flash → Download**）下载，再换另一块板和对应目标重复操作。 [Keil Flash 下载说明](https://www.keil.com/support/man/docs/uv4cl/uv4cl_flash_programming.htm)
+
+![Keil µVision 工具栏。下拉框可切换 Follow_Chassis 和 Follow_Handheld，左侧是 LOAD 下载按钮。](assets/keil-flash-targets.png)
 
 ### 2. 连接并打开面板
 
@@ -88,8 +94,6 @@
 ## 从源码编译
 
 打开 [MDK-ARM/DBUS.uvprojx](MDK-ARM/DBUS.uvprojx)。工程使用 ARM Compiler 5.06 update 7、`Keil.STM32F4xx_DFP.2.17.1` 和 `ARM.CMSIS.4.5.0`。按板卡角色选目标并编译，生成的 HEX 位于 `MDK-ARM/<目标名>/`。
-
-使用 Keil 下载时，在 **Options for Target → Debug** 中选择实际的调试探针，并配置 STM32F4 1 MB Flash 算法。
 
 ## 代码结构
 
