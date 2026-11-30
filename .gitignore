@@ -1,0 +1,8 @@
+/data/
+/MDK-ARM/Follow_Chassis/
+/MDK-ARM/Follow_Handheld/
+/MDK-ARM/DebugConfig/
+*.uvoptx
+*.uvguix.*
+__pycache__/
+*.pyc

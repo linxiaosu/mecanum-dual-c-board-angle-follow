@@ -1,0 +1,2 @@
+# Preserve the release checksums of the prebuilt Intel HEX files.
+firmware/*.hex -text
